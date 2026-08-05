@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shop - vira</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root{ --panel: rgba(255,255,255,0.85); --muted:#66615a; --accent:#111; }
+    body{ background: linear-gradient(180deg,#fbfbfb,#f4efe8); }
+    .shop-shell { width: min(1120px, calc(100vw - 40px)); margin: 36px auto; }
+    header.topbar { display:flex; align-items:center; gap:18px; padding-bottom:18px; border-bottom:1px solid rgba(20,20,20,0.06); }
+    .brand { font-weight:800; font-size:1.4rem; color:var(--accent); }
+    .page-intro { display:flex; justify-content:space-between; align-items:flex-end; gap:18px; margin: 18px 0 22px; }
+    .page-intro .title { font-size:clamp(1.6rem,2.8vw,2.4rem); margin:0; }
+    .page-intro .subtitle { color:var(--muted); font-size:0.95rem; }
+
+    .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; }
+    .product { background: var(--panel); border-radius: 14px; padding: 12px; display:flex; flex-direction:column; gap:12px; box-shadow: 0 12px 30px rgba(20,20,20,0.06); transition: transform 220ms ease, box-shadow 220ms ease; }
+    .product:hover{ transform: translateY(-6px); box-shadow: 0 26px 50px rgba(20,20,20,0.12); }
+    .product-figure { width:100%; aspect-ratio: 3/4; overflow:hidden; border-radius:10px; display:grid; place-items:center; background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(250,250,250,0.9)); padding:8px; }
+    .product-figure img{ max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; display:block; margin:0 auto; }
+    .product-name { margin:0; font-weight:700; font-size:1rem; color:var(--accent); }
+    .product-body { display:flex; flex-direction:column; gap:12px; flex:1 1 auto; }
+    .product-meta { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .price { font-weight:800; color:#0f7a5d; }
+    .actions { display:flex; gap:8px; }
+    .btn { border:0; padding:8px 12px; border-radius:10px; cursor:pointer; font-weight:600; }
+    .btn-ghost { background:transparent; border:1px solid rgba(20,20,20,0.06); }
+    .btn-primary { background:#111; color:#fff; }
+
+    @media (max-width:640px){ .page-intro{flex-direction:column;align-items:flex-start} }
+  </style>
+</head>
+<body>
+  <div class="shop-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html">vira</a>
+    </header>
+
+    <main>
+      <div class="page-intro">
+        <div>
+          <h1 class="title">Shop</h1>
+          <div class="subtitle">Handpicked pieces — limited stock. Click a product to learn more.</div>
+        </div>
+        <div><button class="btn btn-ghost" onclick="location.href='index.html'">Back to Home</button></div>
+      </div>
+
+      <section class="products" aria-label="Products">
+        <article class="product">
+          <figure class="product-figure"><img src="images/imagee.jpeg" alt="Green Twist Halter Top" /></figure>
+          <div class="product-body">
+            <div class="product-name">Green Twist Halter Top</div>
+            <div class="product-meta">
+              <div class="price">$49</div>
+              <div class="actions">
+                <button class="btn btn-ghost">View</button>
+                <button class="btn btn-primary">Add</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="product">
+          <figure class="product-figure"><img src="images/imagee2.jpeg" alt="Blue Gingham Twist Top" /></figure>
+          <div class="product-body">
+            <div class="product-name">Blue Gingham Twist Top</div>
+            <div class="product-meta">
+              <div class="price">$45</div>
+              <div class="actions">
+                <button class="btn btn-ghost">View</button>
+                <button class="btn btn-primary">Add</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="product">
+          <figure class="product-figure"><img src="images/imagee3.jpeg" alt="Blue Gingham Twist Top (Variant)" /></figure>
+          <div class="product-body">
+            <div class="product-name">Blue Gingham Twist Top — Variant</div>
+            <div class="product-meta">
+              <div class="price">$47</div>
+              <div class="actions">
+                <button class="btn btn-ghost">View</button>
+                <button class="btn btn-primary">Add</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="product">
+          <figure class="product-figure"><img src="image4.jpeg" alt="Model Portrait" /></figure>
+          <div class="product-body">
+            <div class="product-name">Model Portrait — Look</div>
+            <div class="product-meta">
+              <div class="price">$39</div>
+              <div class="actions">
+                <button class="btn btn-ghost">View</button>
+                <button class="btn btn-primary">Add</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
